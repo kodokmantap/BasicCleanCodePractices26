@@ -8,46 +8,31 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var x = 0
-
+    @State public var point = 0
+    
     var body: some View {
         VStack(spacing: 20) {
             Text("point")
                 .font(.largeTitle)
-
-            Text("\(x)")
+            
+            Text("\(point)")
                 .font(.system(size: 48))
-
-            Button("Quiz +10") {
-                x += 10
+            
+            ButtonForPoint(text: "Quiz +10", color: .blue) {
+                point += 10
             }
-            .padding()
-            .frame(maxWidth: .infinity)
-            .background(.blue)
-            .foregroundStyle(.white)
-            .cornerRadius(12)
-
-            Button("Attendance +5") {
-                x += 5
+            ButtonForPoint(text: "Attendance +5", color: .green) {
+                point += 5
             }
-            .padding()
-            .frame(maxWidth: .infinity)
-            .background(.green)
-            .foregroundStyle(.white)
-            .cornerRadius(12)
-
-            Button("Reset") {
-                x = 0
+            ButtonForPoint(text: "Reset", color: .red) {
+                point = 0
             }
-            .padding()
-            .frame(maxWidth: .infinity)
-            .background(.red)
-            .foregroundStyle(.white)
-            .cornerRadius(12)
-
-            if x >= 50 {
+            
+            // TODO: add more ifs
+            if point >= 50 {
                 Text("Excellent")
             } else {
+                // MARK: - End If
                 Text("Keep Going")
             }
         }
